@@ -51,4 +51,25 @@ for t in range(X.shape[0]):
     hidden_states.append(h_t)
     #update the previous hidden state
     h_previous = h_t
-    
+
+#output activation and loss function
+def sigmoid(z):
+    return 1 / (1 + np.exp(-z))
+def binary_cross_entropy(y_pred, y_true):
+    epsilon = 1e-7 #to avoid log(0)
+    y_pred = np.clip(y_pred, epsilon, 1 - epsilon) #clip predictions
+    #binary cross-entropy loss
+    loss = - (y_true * np.log(y_pred) + (1 - y_true) * np.log(1 - y_pred))
+    return loss
+
+#make prediction
+#use the final hidden state
+h_final = hidden_states[-1]
+#compute the output score(logit)
+z = W @ h_final + b_y
+#convert the logit to a probability using the sigmoid function
+y_pred = sigmoid(z)
+#Example target label for binary classification
+y_true = np.array([[1.0]])  #target label
+#compute the loss
+loss = binary_cross_entropy(y_pred, y_true)
