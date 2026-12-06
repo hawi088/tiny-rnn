@@ -11,11 +11,12 @@ X = np.array([
     [0.0],
     [1.0]
 ])
-
+#fixed seed to make initalization repreducible
+np.random.seed(42)
 #initalize weight matrices
-U = np.zeros((hidden_size, input_size)) * 0.1  #input to hidden weight
-W = np.zeros((hidden_size, hidden_size)) * 0.1 #hidden to hidden weight
-V = np.zeros((output_size, hidden_size)) * 0.1 #hidden to output weight
+U = np.random.randn(hidden_size, input_size) * 0.1  #input to hidden weight
+W = np.random.randn(hidden_size, hidden_size) * 0.1 #hidden to hidden weight
+V = np.random.randn(output_size, hidden_size) * 0.1 #hidden to output weight
 
 #initialize bias vectors
 b_h = np.zeros((hidden_size, 1)) #hidden bias
