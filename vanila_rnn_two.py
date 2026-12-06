@@ -13,9 +13,9 @@ X = np.array([
 ])
 
 #initalize weight matrices
-U = np.zeros((hidden_size, input_size))  #input to hidden weight
-W = np.zeros((hidden_size, hidden_size)) #hidden to hidden weight
-V = np.zeros((output_size, hidden_size)) #hidden to output weight
+U = np.zeros((hidden_size, input_size)) * 0.1  #input to hidden weight
+W = np.zeros((hidden_size, hidden_size)) * 0.1 #hidden to hidden weight
+V = np.zeros((output_size, hidden_size)) * 0.1 #hidden to output weight
 
 #initialize bias vectors
 b_h = np.zeros((hidden_size, 1)) #hidden bias
@@ -23,3 +23,15 @@ b_y = np.zeros((output_size, 1)) #output bias
 
 # initalize the inital hidden state
 h0 = np.zeros((hidden_size, 1))
+
+#define the rnn cell
+def rnn_cell(x_t,h_previous, U, V, b_h):
+    #input contribution
+    input_contribution = U@x_t
+    #recurrent contribution
+    recurrent_contribution = W@h_previous
+    #combine contributions and add bias
+    a_t = input_contribution + recurrent_contribution + b_h
+    #apply activation function
+    h_t = np.tanh(a_t)
+    return h_t
