@@ -36,3 +36,19 @@ def rnn_cell(x_t,h_previous, U, V, b_h):
     #apply activation function
     h_t = np.tanh(a_t)
     return h_t
+
+#unroll through time
+h_previous = h0
+hidden_states = []
+
+#process the sequence one input at a time
+for t in range(X.shape[0]):
+    #extract the current input
+    x_t = X[t].reshape(-1, 1)  #reshape to column vector
+    #pass the current input and the previous hidden state through the RNN cell
+    h_t = rnn_cell(x_t, h_previous, U, V, b_h)
+    #store the current hidden state
+    hidden_states.append(h_t)
+    #update the previous hidden state
+    h_previous = h_t
+    
