@@ -210,31 +210,44 @@ def train_rnn(X, y_true, U, W, V, b_h, b_y, h0, learning_rate, epochs):
 
 
 y_true = np.array([[1.0]])
-
-learning_rate = 0.1
+learning_rates = [0.001, 0.01, 0.1, 1.0]
 epochs = 1000
 
-trained_parameters, losses, final_loss, final_cache = train_rnn(
-    X,
-    y_true,
-    U,
-    W,
-    V,
-    b_h,
-    b_y,
-    h0,
-    learning_rate,
-    epochs
-)
+experiment_results = {}
 
-print("\nInitial loss:", losses[0])
-print("Final loss:", final_loss)
+for learning_rate in learning_rates:
+    print(f"\nTraining with learning rate: {learning_rate}")
 
-print("\nFinal prediction:")
-print(final_cache["y_pred"])
+    trained_parameters, losses, final_loss, final_cache = train_rnn(
+        X,
+        y_true,
+        U,
+        W,
+        V,
+        b_h,
+        b_y,
+        h0,
+        learning_rate,
+        epochs
+    )
 
-print("\nFinal trained parameters:")
+    experiment_results[learning_rate] = {
+        "parameters": trained_parameters,
+        "losses": losses,
+        "final_loss": final_loss,
+        "prediction": final_cache["y_pred"]
+    }
 
-for name, parameter in trained_parameters.items():
-    print(f"\n{name}:")
-    print(parameter)
+    print(f"Initial loss: {losses[0]:.6f}")
+    print(f"Final loss: {final_loss:.6f}")
+    print(f"Final prediction: {final_cache['y_pred'][0, 0]:.6f}")
+
+
+print("\nLEARNING RATE COMPARISON")
+
+for learning_rate, results in experiment_results.items():
+    print(
+        f"Learning rate: {learning_rate:<6} "
+        f"Initial loss: {results['losses'][0]:.6f} "
+        f"Final loss: {results['final_loss']:.6f}"
+    )
