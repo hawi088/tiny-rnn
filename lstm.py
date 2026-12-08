@@ -96,3 +96,14 @@ for t in range(sequence_length):
     h_previous = h_t
     c_previous = c_t
 
+h_final = hidden_states[-1]
+#output layer
+z_y = V @ h_final + b_y
+y_pred = sigmoid(z_y)
+
+def binary_cross_entropy(y_true, y_pred):
+    epsilon = 1e-15  # to avoid log(0)
+    y_pred = np.clip(y_pred, epsilon, 1 - epsilon)  # clip predictions to avoid log(0)
+    loss = - (y_true * np.log(y_pred) + (1 - y_true) * np.log(1 - y_pred))
+    return np.mean(loss)
+loss = binary_cross_entropy(y_true, y_pred)
